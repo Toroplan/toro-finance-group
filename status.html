@@ -312,6 +312,7 @@ const offerUi = {
  ro:["Ofertă de finanțare","Referință","Capital propus","Rata anuală a dobânzii","Durată","Rată lunară orientativă","Dobândă totală","Comisioane","Total de rambursat","Valabilă până la","Grafic detaliat de rambursare","Lună","Rată","Capital","Dobândă","Sold","Această ofertă este supusă examinării și acceptării dumneavoastră exprese. Consultarea acestei pagini nu reprezintă acceptarea finanțării și nici un angajament de plată."]
 };
 let activeClientOffer = null;
+let activeOfferAccessKey = null;
 let initialStatusLanguage = "en";
 try {
     const savedStatusLanguage = localStorage.getItem("toroLanguage");
@@ -417,6 +418,25 @@ function showResult(application) {
 }
 
 
+async function sendOfferResponse(choice) {
+ if (!confirm(choice === "accepted" ? "Confirmez-vous votre acceptation de cette proposition ?" : "Confirmez-vous votre refus de cette proposition ?")) return;
+ const buttons = result.querySelectorAll("[data-offer-response]");
+ buttons.forEach(button => button.disabled = true);
+ try {
+  const {data,error} = await supabaseClient.rpc("respond_to_client_loan_offer", {p_offer_reference:activeClientOffer.offer_reference,p_access_key:activeOfferAccessKey,p_response:choice});
+  if (error) throw error;
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row || row.response_status !== choice) throw new Error("Response not confirmed");
+  activeClientOffer.status = choice;
+  showClientOffer(activeClientOffer);
+ } catch (error) {
+  console.error("Offer response failed:",error);
+  const box = document.getElementById("offerResponseMessage");
+  if (box) box.textContent = "Votre réponse n’a pas pu être enregistrée. Veuillez réessayer.";
+  buttons.forEach(button => button.disabled = false);
+ }
+}
+
 function showClientOffer(offer) {
  activeClientOffer = offer;
  const lang = languageSelector ? languageSelector.value : initialStatusLanguage;
@@ -439,7 +459,14 @@ function showClientOffer(offer) {
    '<div class="row"><span class="label">'+t[9]+'</span><span class="value">'+escapeHtml(offer.valid_until||"—")+'</span></div>'+
    (offer.disclosures ? '<p>'+escapeHtml(offer.disclosures).replaceAll("\\n","<br>")+'</p>' : '')+
    '<h3>'+t[10]+'</h3><div style="overflow-x:auto"><table><thead><tr><th>'+t[11]+'</th><th>'+t[12]+'</th><th>'+t[13]+'</th><th>'+t[14]+'</th><th>'+t[15]+'</th></tr></thead><tbody>'+schedule+'</tbody></table></div>'+
-   '<p class="note">'+t[16]+'</p></div>';
+   '<p class="note">'+t[16]+'</p>'+
+   (offer.status === "sent" ?
+    '<div class="response-actions"><button type="button" data-offer-response="accepted">Accepter la proposition</button><button type="button" class="decline" data-offer-response="declined">Refuser la proposition</button></div><div id="offerResponseMessage" class="response-message" aria-live="polite"></div>' :
+    '<div class="response-message" role="status">'+(offer.status === "accepted" ? "Votre acceptation a été enregistrée." : "Votre refus a été enregistré.")+'</div>')+
+   '</div>';
+ result.querySelectorAll("[data-offer-response]").forEach(button => {
+  button.addEventListener("click", () => sendOfferResponse(button.dataset.offerResponse));
+ });
 }
 
 async function loadSecureOfferFromLink() {
@@ -465,6 +492,7 @@ async function loadSecureOfferFromLink() {
      showError("Ce lien est invalide, a été remplacé ou l’offre n’est plus valable. Contactez Toro Finance Group.");
      return;
    }
+   activeOfferAccessKey = accessKey;
    showClientOffer(offer);
  } catch (error) {
    console.error("Secure offer lookup failed:",error);
