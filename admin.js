@@ -717,7 +717,7 @@ async function openApplicationDetails(id) {
         escapeHtml(offer.duration_months) + " mois<br>Mensualité indicative : " +
         money(offer.monthly_payment) + " · Intérêts : " + money(offer.total_interest) +
         " · Frais : " + money(offer.total_fees) + " · Total : " + money(offer.total_repayable) +
-        "<small>Créée le " + dateValue(offer.created_at) +
+        "<br><small>Créée le " + dateValue(offer.created_at) +
         (offer.sent_at ? " · Envoi confirmé le " + dateValue(offer.sent_at) : "") +
         (offer.client_response_at ? " · Réponse du client le " + dateValue(offer.client_response_at) : "") +
         "</small><div class='offer-actions'><button type='button' class='dark copy-offer-message' data-offer-id='" +
