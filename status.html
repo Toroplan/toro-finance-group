@@ -326,6 +326,26 @@ pl:{accept:"Akceptuj ofertę",decline:"Odrzuć ofertę",confirmAccept:"Czy potwi
 sk:{accept:"Prijať ponuku",decline:"Odmietnuť ponuku",confirmAccept:"Potvrdzujete prijatie tejto ponuky?",confirmDecline:"Potvrdzujete odmietnutie tejto ponuky?",accepted:"Vaše prijatie bolo zaznamenané.",declined:"Vaše odmietnutie bolo zaznamenané.",failed:"Vašu odpoveď sa nepodarilo zaznamenať. Skúste to znova.",title:"Vaša ponuka financovania",intro:"Pozrite si podmienky a splátkový kalendár ponuky, ktorú sme vám poslali.",loading:"Vaša ponuka sa bezpečne načítava…"},
 ro:{accept:"Acceptă oferta",decline:"Respinge oferta",confirmAccept:"Confirmați că acceptați această ofertă?",confirmDecline:"Confirmați că respingeți această ofertă?",accepted:"Acceptarea dumneavoastră a fost înregistrată.",declined:"Refuzul dumneavoastră a fost înregistrat.",failed:"Răspunsul nu a putut fi înregistrat. Vă rugăm să încercați din nou.",title:"Oferta dumneavoastră de finanțare",intro:"Consultați condițiile și graficul de rambursare al ofertei care v-a fost trimisă.",loading:"Oferta este încărcată în siguranță…"}
 };
+const offerErrors = {
+ fr:{invalid:"Lien incomplet ou invalide. Contactez Toro Finance Group pour obtenir un nouveau lien.",missing:"Ce lien est invalide, a été remplacé ou l’offre n’est plus valable. Contactez Toro Finance Group.",unavailable:"Impossible de consulter cette proposition pour le moment."},
+ de:{invalid:"Der Link ist unvollständig oder ungültig. Kontaktieren Sie Toro Finance Group, um einen neuen Link zu erhalten.",missing:"Dieser Link ist ungültig, wurde ersetzt oder das Angebot ist nicht mehr gültig. Kontaktieren Sie Toro Finance Group.",unavailable:"Dieses Angebot kann derzeit nicht abgerufen werden."},
+ en:{invalid:"This link is incomplete or invalid. Contact Toro Finance Group to obtain a new link.",missing:"This link is invalid, has been replaced, or the offer is no longer valid. Contact Toro Finance Group.",unavailable:"This offer cannot be retrieved at the moment."},
+ es:{invalid:"El enlace está incompleto o no es válido. Contacte con Toro Finance Group para obtener un nuevo enlace.",missing:"Este enlace no es válido, ha sido sustituido o la oferta ya no está vigente. Contacte con Toro Finance Group.",unavailable:"No se puede consultar esta propuesta en este momento."},
+ it:{invalid:"Il link è incompleto o non valido. Contatti Toro Finance Group per ottenere un nuovo link.",missing:"Questo link non è valido, è stato sostituito oppure l’offerta non è più valida. Contatti Toro Finance Group.",unavailable:"Al momento non è possibile consultare questa proposta."},
+ pt:{invalid:"O link está incompleto ou é inválido. Contacte a Toro Finance Group para obter um novo link.",missing:"Este link é inválido, foi substituído ou a proposta já não é válida. Contacte a Toro Finance Group.",unavailable:"Não é possível consultar esta proposta neste momento."},
+ lt:{invalid:"Nuoroda yra neužbaigta arba neteisinga. Kreipkitės į „Toro Finance Group“, kad gautumėte naują nuorodą.",missing:"Ši nuoroda neteisinga, buvo pakeista arba pasiūlymas nebegalioja. Kreipkitės į „Toro Finance Group“.",unavailable:"Šiuo metu šio pasiūlymo peržiūrėti nepavyksta."},
+ cs:{invalid:"Odkaz je neúplný nebo neplatný. Kontaktujte Toro Finance Group a požádejte o nový odkaz.",missing:"Tento odkaz je neplatný, byl nahrazen nebo nabídka již není platná. Kontaktujte Toro Finance Group.",unavailable:"Tuto nabídku nyní nelze zobrazit."},
+ hr:{invalid:"Poveznica je nepotpuna ili nevažeća. Obratite se Toro Finance Group kako biste dobili novu poveznicu.",missing:"Ova poveznica nije važeća, zamijenjena je ili ponuda više ne vrijedi. Obratite se Toro Finance Group.",unavailable:"Ovu ponudu trenutačno nije moguće pregledati."},
+ nl:{invalid:"De link is onvolledig of ongeldig. Neem contact op met Toro Finance Group voor een nieuwe link.",missing:"Deze link is ongeldig, is vervangen of het aanbod is niet meer geldig. Neem contact op met Toro Finance Group.",unavailable:"Dit voorstel kan momenteel niet worden opgehaald."},
+ pl:{invalid:"Link jest niekompletny lub nieprawidłowy. Skontaktuj się z Toro Finance Group, aby otrzymać nowy link.",missing:"Ten link jest nieprawidłowy, został zastąpiony lub oferta nie jest już ważna. Skontaktuj się z Toro Finance Group.",unavailable:"Nie można teraz wyświetlić tej oferty."},
+ sk:{invalid:"Odkaz je neúplný alebo neplatný. Kontaktujte Toro Finance Group a požiadajte o nový odkaz.",missing:"Tento odkaz je neplatný, bol nahradený alebo ponuka už nie je platná. Kontaktujte Toro Finance Group.",unavailable:"Túto ponuku momentálne nie je možné zobraziť."},
+ ro:{invalid:"Linkul este incomplet sau invalid. Contactați Toro Finance Group pentru a obține un link nou.",missing:"Acest link este invalid, a fost înlocuit sau oferta nu mai este valabilă. Contactați Toro Finance Group.",unavailable:"Oferta nu poate fi consultată momentan."}
+};
+function offerError(key) {
+ const lang = languageSelector ? languageSelector.value : initialStatusLanguage;
+ const dictionary = offerErrors[lang] || offerErrors.en;
+ showError(dictionary[key] || offerErrors.en[key]);
+}
 let activeClientOffer = null;
 let activeOfferAccessKey = null;
 let initialStatusLanguage = "en";
@@ -455,6 +475,10 @@ async function sendOfferResponse(choice) {
 
 function showClientOffer(offer) {
  activeClientOffer = offer;
+ const headerLanguage = languageSelector ? languageSelector.value : initialStatusLanguage;
+ const headerText = offerActions[headerLanguage] || offerActions.en;
+ document.getElementById("statusTitle").textContent = headerText.title;
+ document.getElementById("statusIntro").textContent = headerText.intro;
  const lang = languageSelector ? languageSelector.value : initialStatusLanguage;
  const t = offerUi[lang] || offerUi.en;
   const actions = offerActions[lang] || offerActions.en;
@@ -497,7 +521,7 @@ async function loadSecureOfferFromLink() {
  document.getElementById("statusIntro").textContent = secureUi.intro;
  result.innerHTML = '<div class="loading">'+secureUi.loading+'</div>';
  if (!offerReference || !accessKey || !/^[a-f0-9]{64}$/i.test(accessKey)) {
-   showError("Lien incomplet ou invalide. Contactez Toro Finance Group pour obtenir un nouveau lien.");
+   offerError("invalid");
    return;
  }
  try {
@@ -507,14 +531,14 @@ async function loadSecureOfferFromLink() {
    if (error) throw error;
    const offer = Array.isArray(data) ? data[0] : data;
    if (!offer) {
-     showError("Ce lien est invalide, a été remplacé ou l’offre n’est plus valable. Contactez Toro Finance Group.");
+     offerError("missing");
      return;
    }
    activeOfferAccessKey = accessKey;
    showClientOffer(offer);
  } catch (error) {
    console.error("Secure offer lookup failed:",error);
-   showError("Impossible de consulter cette proposition pour le moment.");
+   offerError("unavailable");
  }
 }
 
