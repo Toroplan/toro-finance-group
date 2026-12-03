@@ -311,6 +311,21 @@ const offerUi = {
  sk:["Ponuka financovania","Referencia","Navrhovaná istina","Ročná úroková sadzba","Doba splácania","Orientačná mesačná splátka","Celkové úroky","Poplatky","Celkom na úhradu","Platnosť do","Podrobný splátkový kalendár","Mesiac","Splátka","Istina","Úroky","Zostatok","Táto ponuka podlieha vášmu posúdeniu a výslovnému prijatiu. Zobrazenie tejto stránky neznamená prijatie financovania ani záväzok vyplatiť finančné prostriedky."],
  ro:["Ofertă de finanțare","Referință","Capital propus","Rata anuală a dobânzii","Durată","Rată lunară orientativă","Dobândă totală","Comisioane","Total de rambursat","Valabilă până la","Grafic detaliat de rambursare","Lună","Rată","Capital","Dobândă","Sold","Această ofertă este supusă examinării și acceptării dumneavoastră exprese. Consultarea acestei pagini nu reprezintă acceptarea finanțării și nici un angajament de plată."]
 };
+const offerActions = {
+fr:{accept:"Accepter la proposition",decline:"Refuser la proposition",confirmAccept:"Confirmez-vous votre acceptation de cette proposition ?",confirmDecline:"Confirmez-vous votre refus de cette proposition ?",accepted:"Votre acceptation a été enregistrée.",declined:"Votre refus a été enregistré.",failed:"Votre réponse n’a pas pu être enregistrée. Veuillez réessayer.",title:"Votre proposition de financement",intro:"Consultez les conditions et l’échéancier de la proposition qui vous a été transmise.",loading:"Chargement sécurisé de votre proposition…"},
+de:{accept:"Angebot annehmen",decline:"Angebot ablehnen",confirmAccept:"Möchten Sie dieses Angebot wirklich annehmen?",confirmDecline:"Möchten Sie dieses Angebot wirklich ablehnen?",accepted:"Ihre Annahme wurde gespeichert.",declined:"Ihre Ablehnung wurde gespeichert.",failed:"Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",title:"Ihr Finanzierungsangebot",intro:"Bitte prüfen Sie die Bedingungen und den Tilgungsplan des Ihnen zugesandten Angebots.",loading:"Ihr Angebot wird sicher geladen…"},
+en:{accept:"Accept the offer",decline:"Decline the offer",confirmAccept:"Do you confirm that you accept this offer?",confirmDecline:"Do you confirm that you decline this offer?",accepted:"Your acceptance has been recorded.",declined:"Your refusal has been recorded.",failed:"Your response could not be recorded. Please try again.",title:"Your financing offer",intro:"Review the terms and repayment schedule of the offer sent to you.",loading:"Securely loading your offer…"},
+es:{accept:"Aceptar la propuesta",decline:"Rechazar la propuesta",confirmAccept:"¿Confirma que acepta esta propuesta?",confirmDecline:"¿Confirma que rechaza esta propuesta?",accepted:"Su aceptación ha sido registrada.",declined:"Su rechazo ha sido registrado.",failed:"No se pudo registrar su respuesta. Inténtelo de nuevo.",title:"Su propuesta de financiación",intro:"Consulte las condiciones y el calendario de pagos de la propuesta que le hemos enviado.",loading:"Cargando su propuesta de forma segura…"},
+it:{accept:"Accetta la proposta",decline:"Rifiuta la proposta",confirmAccept:"Conferma di accettare questa proposta?",confirmDecline:"Conferma di rifiutare questa proposta?",accepted:"La sua accettazione è stata registrata.",declined:"Il suo rifiuto è stato registrato.",failed:"Non è stato possibile registrare la risposta. Riprovi.",title:"La sua proposta di finanziamento",intro:"Consulti le condizioni e il piano di rimborso della proposta che le è stata inviata.",loading:"Caricamento sicuro della proposta…"},
+pt:{accept:"Aceitar a proposta",decline:"Recusar a proposta",confirmAccept:"Confirma que aceita esta proposta?",confirmDecline:"Confirma que recusa esta proposta?",accepted:"A sua aceitação foi registada.",declined:"A sua recusa foi registada.",failed:"Não foi possível registar a sua resposta. Tente novamente.",title:"A sua proposta de financiamento",intro:"Consulte as condições e o plano de reembolso da proposta que lhe foi enviada.",loading:"A carregar a sua proposta em segurança…"},
+lt:{accept:"Priimti pasiūlymą",decline:"Atmesti pasiūlymą",confirmAccept:"Ar tikrai norite priimti šį pasiūlymą?",confirmDecline:"Ar tikrai norite atmesti šį pasiūlymą?",accepted:"Jūsų sutikimas užregistruotas.",declined:"Jūsų atsisakymas užregistruotas.",failed:"Nepavyko užregistruoti jūsų atsakymo. Bandykite dar kartą.",title:"Jūsų finansavimo pasiūlymas",intro:"Peržiūrėkite jums pateikto pasiūlymo sąlygas ir grąžinimo grafiką.",loading:"Saugiai įkeliamas jūsų pasiūlymas…"},
+cs:{accept:"Přijmout nabídku",decline:"Odmítnout nabídku",confirmAccept:"Potvrzujete přijetí této nabídky?",confirmDecline:"Potvrzujete odmítnutí této nabídky?",accepted:"Vaše přijetí bylo zaznamenáno.",declined:"Vaše odmítnutí bylo zaznamenáno.",failed:"Vaši odpověď se nepodařilo zaznamenat. Zkuste to prosím znovu.",title:"Vaše nabídka financování",intro:"Prohlédněte si podmínky a splátkový kalendář nabídky, kterou jsme vám zaslali.",loading:"Vaše nabídka se bezpečně načítá…"},
+hr:{accept:"Prihvati ponudu",decline:"Odbij ponudu",confirmAccept:"Potvrđujete li prihvaćanje ove ponude?",confirmDecline:"Potvrđujete li odbijanje ove ponude?",accepted:"Vaše prihvaćanje je zabilježeno.",declined:"Vaše odbijanje je zabilježeno.",failed:"Vaš odgovor nije moguće zabilježiti. Pokušajte ponovno.",title:"Vaša ponuda financiranja",intro:"Pregledajte uvjete i plan otplate ponude koja vam je poslana.",loading:"Vaša se ponuda sigurno učitava…"},
+nl:{accept:"Voorstel accepteren",decline:"Voorstel weigeren",confirmAccept:"Bevestigt u dat u dit voorstel accepteert?",confirmDecline:"Bevestigt u dat u dit voorstel weigert?",accepted:"Uw acceptatie is geregistreerd.",declined:"Uw weigering is geregistreerd.",failed:"Uw antwoord kon niet worden geregistreerd. Probeer het opnieuw.",title:"Uw financieringsvoorstel",intro:"Bekijk de voorwaarden en het aflossingsschema van het voorstel dat u is toegestuurd.",loading:"Uw voorstel wordt veilig geladen…"},
+pl:{accept:"Akceptuj ofertę",decline:"Odrzuć ofertę",confirmAccept:"Czy potwierdza Pan/Pani przyjęcie tej oferty?",confirmDecline:"Czy potwierdza Pan/Pani odrzucenie tej oferty?",accepted:"Przyjęcie oferty zostało zapisane.",declined:"Odrzucenie oferty zostało zapisane.",failed:"Nie udało się zapisać odpowiedzi. Spróbuj ponownie.",title:"Twoja oferta finansowania",intro:"Zapoznaj się z warunkami i harmonogramem spłat przesłanej oferty.",loading:"Bezpieczne ładowanie oferty…"},
+sk:{accept:"Prijať ponuku",decline:"Odmietnuť ponuku",confirmAccept:"Potvrdzujete prijatie tejto ponuky?",confirmDecline:"Potvrdzujete odmietnutie tejto ponuky?",accepted:"Vaše prijatie bolo zaznamenané.",declined:"Vaše odmietnutie bolo zaznamenané.",failed:"Vašu odpoveď sa nepodarilo zaznamenať. Skúste to znova.",title:"Vaša ponuka financovania",intro:"Pozrite si podmienky a splátkový kalendár ponuky, ktorú sme vám poslali.",loading:"Vaša ponuka sa bezpečne načítava…"},
+ro:{accept:"Acceptă oferta",decline:"Respinge oferta",confirmAccept:"Confirmați că acceptați această ofertă?",confirmDecline:"Confirmați că respingeți această ofertă?",accepted:"Acceptarea dumneavoastră a fost înregistrată.",declined:"Refuzul dumneavoastră a fost înregistrat.",failed:"Răspunsul nu a putut fi înregistrat. Vă rugăm să încercați din nou.",title:"Oferta dumneavoastră de finanțare",intro:"Consultați condițiile și graficul de rambursare al ofertei care v-a fost trimisă.",loading:"Oferta este încărcată în siguranță…"}
+};
 let activeClientOffer = null;
 let activeOfferAccessKey = null;
 let initialStatusLanguage = "en";
@@ -419,7 +434,8 @@ function showResult(application) {
 
 
 async function sendOfferResponse(choice) {
- if (!confirm(choice === "accepted" ? "Confirmez-vous votre acceptation de cette proposition ?" : "Confirmez-vous votre refus de cette proposition ?")) return;
+ const actionText = offerActions[languageSelector ? languageSelector.value : initialStatusLanguage] || offerActions.en;
+  if (!confirm(choice === "accepted" ? actionText.confirmAccept : actionText.confirmDecline)) return;
  const buttons = result.querySelectorAll("[data-offer-response]");
  buttons.forEach(button => button.disabled = true);
  try {
@@ -432,7 +448,7 @@ async function sendOfferResponse(choice) {
  } catch (error) {
   console.error("Offer response failed:",error);
   const box = document.getElementById("offerResponseMessage");
-  if (box) box.textContent = "Votre réponse n’a pas pu être enregistrée. Veuillez réessayer.";
+  if (box) box.textContent = (offerActions[languageSelector ? languageSelector.value : initialStatusLanguage] || offerActions.en).failed;
   buttons.forEach(button => button.disabled = false);
  }
 }
@@ -441,6 +457,7 @@ function showClientOffer(offer) {
  activeClientOffer = offer;
  const lang = languageSelector ? languageSelector.value : initialStatusLanguage;
  const t = offerUi[lang] || offerUi.en;
+  const actions = offerActions[lang] || offerActions.en;
  const rows = Array.isArray(offer.schedule) ? offer.schedule : [];
  const schedule = rows.map(row =>
    '<tr><td>'+escapeHtml(row.month)+'</td><td>'+formatAmount(row.payment)+'</td><td>'+
@@ -461,8 +478,8 @@ function showClientOffer(offer) {
    '<h3>'+t[10]+'</h3><div style="overflow-x:auto"><table><thead><tr><th>'+t[11]+'</th><th>'+t[12]+'</th><th>'+t[13]+'</th><th>'+t[14]+'</th><th>'+t[15]+'</th></tr></thead><tbody>'+schedule+'</tbody></table></div>'+
    '<p class="note">'+t[16]+'</p>'+
    (offer.status === "sent" ?
-    '<div class="response-actions"><button type="button" data-offer-response="accepted">Accepter la proposition</button><button type="button" class="decline" data-offer-response="declined">Refuser la proposition</button></div><div id="offerResponseMessage" class="response-message" aria-live="polite"></div>' :
-    '<div class="response-message" role="status">'+(offer.status === "accepted" ? "Votre acceptation a été enregistrée." : "Votre refus a été enregistré.")+'</div>')+
+    '<div class="response-actions"><button type="button" data-offer-response="accepted">'+actions.accept+'</button><button type="button" class="decline" data-offer-response="declined">'+actions.decline+'</button></div><div id="offerResponseMessage" class="response-message" aria-live="polite"></div>' :
+    '<div class="response-message" role="status">'+(offer.status === "accepted" ? actions.accepted : actions.declined)+'</div>')+
    '</div>';
  result.querySelectorAll("[data-offer-response]").forEach(button => {
   button.addEventListener("click", () => sendOfferResponse(button.dataset.offerResponse));
@@ -475,9 +492,10 @@ async function loadSecureOfferFromLink() {
  const accessKey = new URLSearchParams(window.location.hash.slice(1)).get("key");
  if (!offerReference && !accessKey) return;
  form.style.display = "none";
- document.getElementById("statusTitle").textContent = "Votre proposition de financement";
- document.getElementById("statusIntro").textContent = "Consultez les conditions et l’échéancier de la proposition qui vous a été transmise.";
- result.innerHTML = '<div class="loading">Chargement sécurisé de votre proposition…</div>';
+ const secureUi = offerActions[languageSelector ? languageSelector.value : initialStatusLanguage] || offerActions.en;
+  document.getElementById("statusTitle").textContent = secureUi.title;
+ document.getElementById("statusIntro").textContent = secureUi.intro;
+ result.innerHTML = '<div class="loading">'+secureUi.loading+'</div>';
  if (!offerReference || !accessKey || !/^[a-f0-9]{64}$/i.test(accessKey)) {
    showError("Lien incomplet ou invalide. Contactez Toro Finance Group pour obtenir un nouveau lien.");
    return;
