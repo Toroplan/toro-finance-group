@@ -712,7 +712,7 @@ async function openApplicationDetails(id) {
       const offers = result.data || [];
       list.innerHTML = offers.map(offer =>
         "<article class='note-item'><strong>" + escapeHtml(offer.offer_reference) + "</strong> — " +
-        escapeHtml(({draft:"Brouillon",sent:"Envoyée",accepted:"Acceptée par le client",rejected:"Refusée par le client"}[offer.status] || offer.status)) + "<br>Capital : " + money(offer.principal) +
+        escapeHtml(({draft:"Brouillon",sent:"Envoyée",accepted:"Acceptée par le client",declined:"Refusée par le client"}[offer.status] || offer.status)) + "<br>Capital : " + money(offer.principal) +
         " · Taux : " + escapeHtml(offer.annual_interest_rate) + " % · Durée : " +
         escapeHtml(offer.duration_months) + " mois<br>Mensualité indicative : " +
         money(offer.monthly_payment) + " · Intérêts : " + money(offer.total_interest) +
