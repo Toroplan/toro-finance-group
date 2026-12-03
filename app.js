@@ -927,8 +927,6 @@ function applyLanguage(language) {
 window.applyToroLanguage = applyLanguage;
 window.getToroLanguage = () => detectedLanguage;
 
-applyLanguage(detectedLanguage);
-
 const languageSelector = document.getElementById("languageSelector");
 
 if (languageSelector) {
@@ -1022,6 +1020,9 @@ if (simulatorForm) {
 }
 
 updateCreditSimulation();
+
+// Apply the initial language only after simulator variables are initialized.
+applyLanguage(detectedLanguage);
 
 
 /* APPLICATION REFERENCE */
