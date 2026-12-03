@@ -702,7 +702,7 @@ async function openApplicationDetails(id) {
     async function loadOffers() {
       const list = document.getElementById("offersList");
       const result = await db.from("loan_offers")
-        .select("id,offer_reference,principal,currency,annual_interest_rate,duration_months,repayment_method,monthly_payment,total_interest,total_fees,total_repayable,schedule,disclosures,status,valid_until,created_at,sent_at,sent_by")
+        .select("id,offer_reference,principal,currency,annual_interest_rate,duration_months,repayment_method,monthly_payment,total_interest,total_fees,total_repayable,schedule,disclosures,status,valid_until,created_at,sent_at,sent_by,client_response_at")
         .eq("application_id", id).order("created_at",{ascending:false});
       if (result.error) {
         list.textContent = "Impossible de charger les offres.";
@@ -712,13 +712,14 @@ async function openApplicationDetails(id) {
       const offers = result.data || [];
       list.innerHTML = offers.map(offer =>
         "<article class='note-item'><strong>" + escapeHtml(offer.offer_reference) + "</strong> — " +
-        escapeHtml(offer.status) + "<br>Capital : " + money(offer.principal) +
+        escapeHtml(({draft:"Brouillon",sent:"Envoyée",accepted:"Acceptée par le client",rejected:"Refusée par le client"}[offer.status] || offer.status)) + "<br>Capital : " + money(offer.principal) +
         " · Taux : " + escapeHtml(offer.annual_interest_rate) + " % · Durée : " +
         escapeHtml(offer.duration_months) + " mois<br>Mensualité indicative : " +
         money(offer.monthly_payment) + " · Intérêts : " + money(offer.total_interest) +
         " · Frais : " + money(offer.total_fees) + " · Total : " + money(offer.total_repayable) +
         "<small>Créée le " + dateValue(offer.created_at) +
         (offer.sent_at ? " · Envoi confirmé le " + dateValue(offer.sent_at) : "") +
+        (offer.client_response_at ? " · Réponse du client le " + dateValue(offer.client_response_at) : "") +
         "</small><div class='offer-actions'><button type='button' class='dark copy-offer-message' data-offer-id='" +
         escapeHtml(offer.id) + "'>Copier le message client</button>" +
         (offer.status === "draft" ? " <button type='button' class='gold confirm-offer-sent' data-offer-id='" +
