@@ -18,6 +18,15 @@
     ro: { legalLink:"Informații juridice", footerCopyright:"© 2026 Toro Finance Group.", emailPlaceholder:"adresa@email.com", phonePlaceholder:"+40 721 234 567", amountPlaceholder:"10000", referencePlaceholder:"TF-2026-123456" }
   };
 
+  if (typeof translations !== "undefined") {
+    Object.keys(labels).forEach(function (language) {
+      if (translations[language]) {
+        translations[language].legalLink = labels[language].legalLink;
+        translations[language].footerCopyright = labels[language].footerCopyright;
+      }
+    });
+  }
+
   function applySiteLabels(language) {
     const current = labels[language] ? language : "en";
     const dictionary = labels[current];
