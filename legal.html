@@ -51,6 +51,22 @@
         .row { padding: 6px 0; }
         .label { font-weight: 700; }
         a { color: #9a7025; }
+        .language-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            max-width: 920px;
+            margin: 18px auto -22px;
+            padding: 0 20px;
+            color: #475467;
+            font-size: 14px;
+        }
+        #google_translate_element { min-height: 32px; }
+        .goog-te-gadget { font-family: Arial, sans-serif !important; font-size: 13px !important; }
+        .goog-te-gadget .goog-te-combo { padding: 7px; border: 1px solid #d0d5dd; border-radius: 7px; background: #fff; }
+        body { top: 0 !important; }
+        .goog-te-banner-frame { display: none !important; }
         footer {
             text-align: center;
             padding: 32px 20px;
@@ -69,6 +85,11 @@
     <a href="index.html">TORO FINANCE GROUP</a>
 </header>
 
+<div class="language-bar">
+    <span>Langue / Language:</span>
+    <div id="google_translate_element"></div>
+</div>
+
 <main>
 <article class="card">
     <h1>Informations légales</h1>
@@ -78,6 +99,8 @@
         indiquées par l’entreprise et les conditions générales d’utilisation
         du présent site.
     </p>
+
+    <p class="intro">Les traductions automatiques sont fournies à titre informatif. En cas de divergence, la version française fait foi. Les informations juridiques doivent être vérifiées avant toute utilisation réglementaire.</p>
 
     <div class="info">
         <div class="row"><span class="label">Entité juridique :</span> TORO Finance Group Pty Ltd</div>
@@ -287,5 +310,16 @@
     </p>
     <p><a href="index.html">Retour au site</a></p>
 </footer>
+
+<script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'fr',
+            includedLanguages: 'de,en,es,it,pt,lt,cs,hr,nl,pl,sk,ro',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 </body>
 </html>
