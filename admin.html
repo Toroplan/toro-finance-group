@@ -88,19 +88,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-  (function(){
-    const selector=document.getElementById('adminLanguage');
-    const saved=localStorage.getItem('toro-admin-language')||'fr';
-    selector.value=saved;
-    selector.addEventListener('change',function(){
-      localStorage.setItem('toro-admin-language',this.value);
-      if(this.value==='fr'){window.location.reload();return;}
-      const url='https://translate.google.com/translate?sl=fr&tl='+encodeURIComponent(this.value)+'&u='+encodeURIComponent(window.location.href);
-      window.location.href=url;
-    });
-  })();
-  </script>
-  <script src="admin.js?v=20261209-1"></script>
+  <script src="admin-i18n.js?v=20261209-2"></script>
+  <script src="admin.js?v=20261209-2"></script>
 </body>
 </html>
