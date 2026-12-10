@@ -459,9 +459,14 @@ async function sendOfferResponse(choice) {
  const buttons = result.querySelectorAll("[data-offer-response]");
  buttons.forEach(button => button.disabled = true);
  try {
-  const {data,error} = await supabaseClient.rpc("respond_to_client_loan_offer", {p_offer_reference:activeClientOffer.offer_reference,p_access_key:activeOfferAccessKey,p_response:choice});
-  if (error) throw error;
-  const row = Array.isArray(data) ? data[0] : data;
+  const response = await fetch(SUPABASE_URL + "/functions/v1/respond-client-loan-offer", {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({offer_reference:activeClientOffer.offer_reference,access_key:activeOfferAccessKey,response:choice})
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) throw new Error(payload.error || "Offer response failed");
+  const row = payload.data;
   if (!row || row.response_status !== choice) throw new Error("Response not confirmed");
   activeClientOffer.status = choice;
   showClientOffer(activeClientOffer);
@@ -525,11 +530,14 @@ async function loadSecureOfferFromLink() {
    return;
  }
  try {
-   const {data,error} = await supabaseClient.rpc("get_client_loan_offer", {
-     p_offer_reference:offerReference, p_access_key:accessKey
+   const response = await fetch(SUPABASE_URL + "/functions/v1/get-client-loan-offer", {
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({offer_reference:offerReference,access_key:accessKey})
    });
-   if (error) throw error;
-   const offer = Array.isArray(data) ? data[0] : data;
+   const payload = await response.json().catch(() => ({}));
+   if (!response.ok || !payload.ok) throw new Error(payload.error || "Offer unavailable");
+   const offer = payload.offer;
    if (!offer) {
      offerError("missing");
      return;
