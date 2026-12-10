@@ -677,31 +677,22 @@ if (
             try {
 
                 const response = await fetch(
-    SUPABASE_URL + "/rest/v1/rpc/get_application_status",
-    {
-        method: "POST",
-        headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + SUPABASE_KEY,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            p_reference: reference
-        })
-    }
-);
+                    SUPABASE_URL + "/functions/v1/get-application-status",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ reference })
+                    }
+                );
 
-                if (!response.ok) {
-
-                    throw new Error(
-                        "Tracking request failed"
-                    );
-
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok || !payload.ok) {
+                    throw new Error(response.status === 429
+                        ? "Too many attempts. Please wait before trying again."
+                        : "Tracking request failed");
                 }
 
-
-                const applications =
-                    await response.json();
+                const applications = payload.application ? [payload.application] : [];
 
 
                 if (
