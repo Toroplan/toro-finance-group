@@ -418,6 +418,24 @@ const responseData = await response.json().catch(() => ({}));
 
 if (!response.ok || !responseData.ok || !responseData.reference) {
     console.error("Submit-loan error:", responseData);
+    if (response.status === 429) {
+        const rateLimitMessages = {
+            fr: "Trop de tentatives ont été effectuées. Veuillez patienter avant de réessayer.",
+            en: "Too many attempts. Please wait before trying again.",
+            de: "Zu viele Versuche. Bitte warten Sie, bevor Sie es erneut versuchen.",
+            es: "Demasiados intentos. Espere antes de volver a intentarlo.",
+            it: "Troppi tentativi. Attenda prima di riprovare.",
+            pt: "Demasiadas tentativas. Aguarde antes de tentar novamente.",
+            lt: "Per daug bandymų. Prieš bandydami dar kartą palaukite.",
+            cs: "Příliš mnoho pokusů. Před dalším pokusem chvíli počkejte.",
+            hr: "Previše pokušaja. Pričekajte prije ponovnog pokušaja.",
+            nl: "Te veel pogingen. Wacht even voordat u het opnieuw probeert.",
+            pl: "Zbyt wiele prób. Poczekaj przed ponowną próbą.",
+            sk: "Príliš veľa pokusov. Pred ďalším pokusom chvíľu počkajte.",
+            ro: "Prea multe încercări. Așteptați înainte de a încerca din nou."
+        };
+        throw new Error(rateLimitMessages[language] || rateLimitMessages.en);
+    }
     throw new Error("Supabase insert failed");
 }
 
@@ -571,7 +589,9 @@ if (referenceField) {
                 if (result) {
 
                     result.textContent =
-                        text.error;
+                        error && error.message && error.message !== "Supabase insert failed"
+                            ? error.message
+                            : text.error;
 
                 }
 
