@@ -579,8 +579,24 @@ form.addEventListener(
 
             if (!response.ok || !payload.ok) {
                 console.error("Status lookup failed:", response.status);
+                const lang = languageSelector ? languageSelector.value : "en";
+                const rateLimitMessage = {
+                    fr: "Trop de tentatives. Veuillez patienter avant de réessayer.",
+                    de: "Zu viele Versuche. Bitte warten Sie, bevor Sie es erneut versuchen.",
+                    en: "Too many attempts. Please wait before trying again.",
+                    es: "Demasiados intentos. Espere antes de volver a intentarlo.",
+                    it: "Troppi tentativi. Attenda prima di riprovare.",
+                    pt: "Demasiadas tentativas. Aguarde antes de tentar novamente.",
+                    lt: "Per daug bandymų. Prieš bandydami dar kartą palaukite.",
+                    cs: "Příliš mnoho pokusů. Před dalším pokusem chvíli počkejte.",
+                    hr: "Previše pokušaja. Pričekajte prije ponovnog pokušaja.",
+                    nl: "Te veel pogingen. Wacht even voordat u het opnieuw probeert.",
+                    pl: "Zbyt wiele prób. Poczekaj przed ponowną próbą.",
+                    sk: "Príliš veľa pokusov. Pred ďalším pokusom chvíľu počkajte.",
+                    ro: "Prea multe încercări. Așteptați înainte de a încerca din nou."
+                };
                 showError(response.status === 429
-                    ? "Trop de tentatives. Veuillez patienter avant de réessayer."
+                    ? (rateLimitMessage[lang] || rateLimitMessage.en)
                     : currentText()[18]);
                 return;
             }
