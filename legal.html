@@ -89,9 +89,9 @@
     <a href="index.html">TORO FINANCE GROUP</a>
 </header>
 
-<div class="language-bar">
-    <span>Langue / Language:</span>
-    <div id="google_translate_element"></div>
+<div class="language-bar" role="region" aria-label="Choix de la langue / Language selection">
+    <span id="legal-language-label">Choisir la langue / Select language:</span>
+    <div id="google_translate_element" aria-labelledby="legal-language-label"></div>
 </div>
 
 <main>
@@ -325,21 +325,5 @@
     }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
-<script>
-(function () {
-    const select = document.getElementById('legal-language');
-    if (!select) return;
-    select.addEventListener('change', function () {
-        const language = this.value;
-        if (language === 'fr') {
-            window.location.href = window.location.pathname + window.location.search;
-            return;
-        }
-        const target = 'https://translate.google.com/translate?sl=fr&tl=' +
-            encodeURIComponent(language) + '&u=' + encodeURIComponent(window.location.href);
-        window.location.href = target;
-    });
-})();
-</script>
 </body>
 </html>
