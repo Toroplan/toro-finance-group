@@ -1027,6 +1027,8 @@ async function showDashboard() {
 
 
     await loadApplications();
+    await loadChatInbox();
+    if (!chatPollTimer) chatPollTimer = setInterval(() => { loadChatInbox(); if (selectedChatId) loadSelectedChatMessages(); }, 8000);
 
 }
 
@@ -1119,7 +1121,8 @@ logoutButton.addEventListener(
     async () => {
 
         await db.auth.signOut();
-
+        if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+        selectedChatId = null;
 
         dashboard.classList.add(
             "hidden"
