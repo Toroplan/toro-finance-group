@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const endpoint = "https://lgmyjrctjjuvmjquvtqo.supabase.co/functions/v1/chat-gateway";
+  const publicKey = "sb_publishable_bOUEY1LO_xnBgmw3V60_aA_bjeWQmGn";
   const lang = (localStorage.getItem("toroLanguage") || document.documentElement.lang || navigator.language || "en").slice(0,2).toLowerCase();
   const copy = {
     fr:["Discuter avec Toro","Bonjour ! Comment pouvons-nous vous aider ?","Écrivez votre message…","Envoyer","L’assistant virtuel peut vous répondre automatiquement. Vous pouvez demander un conseiller.","L’assistant automatique n’est pas encore activé. Votre message sera transmis à l’équipe dès que possible.","Une erreur est survenue. Réessayez.","Vous demandez à parler à un conseiller. Votre message sera signalé à l’équipe.","Ne partagez jamais vos mots de passe, codes PIN, codes à usage unique ou identifiants bancaires."],
@@ -49,7 +50,7 @@
   let conversationId = localStorage.getItem("toroChatConversation") || "";
   let lastCount = -1, timer = null;
   const call = async (action, payload={}, chatToken=token) => {
-    const res = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json",...(chatToken?{"x-chat-token":chatToken}:{})},body:JSON.stringify({action,...payload})});
+    const res = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicKey,...(chatToken?{"x-chat-token":chatToken}:{})},body:JSON.stringify({action,...payload})});
     const data = await res.json().catch(()=>({}));
     if(!res.ok || !data.ok) throw new Error(data.error || "request_failed");
     return data;
