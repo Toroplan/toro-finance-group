@@ -43,7 +43,7 @@
   panel.innerHTML = `<header><strong>TORO FINANCE GROUP</strong><button id="toro-chat-close" type="button" aria-label="Close">×</button></header><div id="toro-chat-note"></div><div id="toro-chat-messages" aria-live="polite"></div><div id="toro-chat-error"></div><form id="toro-chat-form"><input id="toro-chat-input" maxlength="3000" autocomplete="off" required><button type="submit"></button></form>`;
   document.body.append(launch,panel);
   const messages = panel.querySelector("#toro-chat-messages"), form = panel.querySelector("#toro-chat-form"), input = panel.querySelector("#toro-chat-input"), error = panel.querySelector("#toro-chat-error");
-  panel.querySelector("#toro-chat-note").textContent = t[4];
+  panel.querySelector("#toro-chat-note").textContent = t[4] + " Never share passwords, PINs, one-time codes or bank login details.";
   input.placeholder = t[2]; form.querySelector("button").textContent = t[3];
   let token = localStorage.getItem("toroChatToken") || "";
   let conversationId = localStorage.getItem("toroChatConversation") || "";
@@ -60,7 +60,7 @@
     const data=await call("start",{language:lang});
     token=data.token;conversationId=data.conversation.id;
     localStorage.setItem("toroChatToken",token);localStorage.setItem("toroChatConversation",conversationId);
-    if(!data.ai_available) panel.querySelector("#toro-chat-note").textContent=t[5];
+    if(!data.ai_available) panel.querySelector("#toro-chat-note").textContent=t[5] + " Never share passwords, PINs, one-time codes or bank login details.";
     addMessage("assistant",t[1]);
   }
   async function refresh(){
@@ -80,7 +80,7 @@
   form.addEventListener("submit",async e=>{
     e.preventDefault();const message=input.value.trim();if(!message)return;
     input.disabled=true;form.querySelector("button").disabled=true;error.textContent="";
-    try{await start();addMessage("visitor",message);input.value="";const result=await call("send",{message});if(!result.ai_replied){panel.querySelector("#toro-chat-note").textContent=result.human_handoff?t[7]:t[5];}await refresh();}
+    try{await start();addMessage("visitor",message);input.value="";const result=await call("send",{message});if(!result.ai_replied){panel.querySelector("#toro-chat-note").textContent=(result.human_handoff?t[7]:t[5]) + " Never share passwords, PINs, one-time codes or bank login details.";}await refresh();}
     catch(e){error.textContent=e.message==="rate_limited"?t[6]:t[6];}
     finally{input.disabled=false;form.querySelector("button").disabled=false;input.focus();}
   });
