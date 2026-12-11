@@ -1171,6 +1171,7 @@ statusFilter.addEventListener(
 
 /* CUSTOMER CHAT INBOX */
 const chatEndpoint = "https://lgmyjrctjjuvmjquvtqo.supabase.co/functions/v1/chat-gateway";
+const chatPublicKey = "sb_publishable_bOUEY1LO_xnBgmw3V60_aA_bjeWQmGn";
 let selectedChatId = null;
 let chatPollTimer = null;
 async function chatApi(action, payload = {}) {
@@ -1178,7 +1179,7 @@ async function chatApi(action, payload = {}) {
   if (!session?.access_token) throw new Error("Session administrateur expirée.");
   const response = await fetch(chatEndpoint, {
     method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+    headers:{"Content-Type":"application/json","apikey":chatPublicKey,"Authorization":"Bearer "+session.access_token},
     body:JSON.stringify({action,...payload})
   });
   const result = await response.json().catch(()=>({}));
