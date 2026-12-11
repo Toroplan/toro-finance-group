@@ -79,6 +79,25 @@
         <div id="tableArea" class="table-wrap"><div class="loading">Chargement…</div></div>
         <div id="saveMessage" class="status-msg"></div>
       </div>
+      
+      <section class="panel" id="chatInbox" style="margin:18px 0">
+        <div class="toolbar"><div><h2 style="margin:0">Messagerie clients</h2><p class="muted" style="margin:5px 0 0">Conversations du site, réponses et transfert vers un conseiller.</p></div><button id="chatRefresh" class="dark" type="button">Actualiser</button></div>
+        <div style="display:grid;grid-template-columns:minmax(220px,0.8fr) minmax(300px,1.5fr);gap:16px">
+          <div id="chatConversationList" style="max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px"><p class="muted">Chargement des conversations…</p></div>
+          <div>
+            <div id="chatConversationHeading" class="muted" style="margin-bottom:10px">Sélectionnez une conversation.</div>
+            <div id="chatMessageList" style="height:360px;overflow:auto;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px"></div>
+            <form id="chatReplyForm" style="display:flex;gap:8px;max-width:none;margin:12px 0">
+              <input id="chatReplyInput" maxlength="3000" placeholder="Écrire une réponse au client…" required>
+              <button class="gold" type="submit">Envoyer</button>
+            </form>
+            <div class="toolbar"><label style="margin:0">Statut <select id="chatStatusSelect" style="width:auto"><option value="open">Ouverte</option><option value="waiting_admin">À traiter</option><option value="closed">Clôturée</option></select></label>
+            <label style="margin:0;display:flex;align-items:center;gap:7px"><input id="chatAiToggle" type="checkbox" checked style="width:auto"> IA autorisée</label>
+            <button id="chatSaveSettings" class="light" type="button">Enregistrer</button></div>
+            <div id="chatAdminFeedback" class="status-msg"></div>
+          </div>
+        </div>
+      </section>
       <section id="detailPanel" class="panel hidden" style="margin-top:18px">
         <div class="toolbar"><h2 id="detailTitle" style="margin:0">Fiche du dossier</h2><button id="closeDetailButton" class="light" type="button">Fermer</button></div>
         <div id="detailContent"></div>
