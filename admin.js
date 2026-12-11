@@ -1165,6 +1165,119 @@ statusFilter.addEventListener(
 );
 
 
+
+/* CUSTOMER CHAT INBOX */
+const chatEndpoint = "https://lgmyjrctjjuvmjquvtqo.supabase.co/functions/v1/chat-gateway";
+let selectedChatId = null;
+let chatPollTimer = null;
+async function chatApi(action, payload = {}) {
+  const {data:{session}} = await db.auth.getSession();
+  if (!session?.access_token) throw new Error("Session administrateur expirée.");
+  const response = await fetch(chatEndpoint, {
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+    body:JSON.stringify({action,...payload})
+  });
+  const result = await response.json().catch(()=>({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || "Erreur de messagerie.");
+  return result;
+}
+function chatEl(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+async function loadChatInbox() {
+  const list = document.getElementById("chatConversationList");
+  if (!list || dashboard.classList.contains("hidden")) return;
+  try {
+    const data = await chatApi("admin_list");
+    list.replaceChildren();
+    if (!data.conversations.length) {
+      list.append(chatEl("p","Aucune conversation pour le moment.","muted"));
+    }
+    data.conversations.forEach(conversation => {
+      const button = chatEl("button", "", "light");
+      button.type = "button";
+      button.style.cssText = "display:block;width:100%;text-align:left;margin:0 0 7px;white-space:normal";
+      const title = conversation.visitor_name || conversation.visitor_email || "Visiteur";
+      const state = conversation.status === "waiting_admin" ? "À traiter" : conversation.status === "closed" ? "Clôturée" : "Ouverte";
+      button.append(chatEl("strong",title), chatEl("div", state+" · "+conversation.language.toUpperCase()+" · "+new Date(conversation.last_message_at).toLocaleString(),"muted"));
+      if (conversation.id === selectedChatId) button.style.outline = "2px solid #c99a3b";
+      button.addEventListener("click",()=>selectChatConversation(conversation));
+      list.append(button);
+    });
+  } catch(error) {
+    list.textContent = "Impossible de charger les conversations. Vérifiez votre session.";
+    console.error("chat inbox list",error);
+  }
+}
+async function selectChatConversation(conversation) {
+  selectedChatId = conversation.id;
+  document.getElementById("chatConversationHeading").textContent =
+    (conversation.visitor_name || "Visiteur") + (conversation.visitor_email ? " · "+conversation.visitor_email : "") + " · " + conversation.language.toUpperCase();
+  document.getElementById("chatStatusSelect").value = conversation.status;
+  document.getElementById("chatAiToggle").checked = conversation.ai_enabled;
+  await loadSelectedChatMessages();
+  await loadChatInbox();
+}
+async function loadSelectedChatMessages() {
+  if (!selectedChatId) return;
+  const box = document.getElementById("chatMessageList");
+  try {
+    const data = await chatApi("admin_history",{conversation_id:selectedChatId});
+    box.replaceChildren();
+    data.messages.forEach(message => {
+      const row = chatEl("div", "", "toro-admin-chat-message");
+      row.style.cssText = "align-self:"+(message.sender_role==="visitor"?"flex-start": "flex-end")+";max-width:90%;background:"+(message.sender_role==="visitor"?"#fff":"#eaf1fb")+";border:1px solid #e3e7ef;border-radius:11px;padding:9px 11px;white-space:pre-wrap;overflow-wrap:anywhere";
+      row.append(chatEl("small", (message.sender_role==="visitor"?"Client":message.sender_role==="admin"?"Équipe":"Assistant IA")+" · "+new Date(message.created_at).toLocaleString(),"muted"), chatEl("div",message.body));
+      box.append(row);
+    });
+    box.scrollTop = box.scrollHeight;
+  } catch(error) {
+    box.textContent = "Impossible de charger les messages.";
+    console.error("chat history",error);
+  }
+}
+document.getElementById("chatRefresh")?.addEventListener("click",loadChatInbox);
+document.getElementById("chatReplyForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!selectedChatId) return;
+  const input = document.getElementById("chatReplyInput");
+  const feedback = document.getElementById("chatAdminFeedback");
+  const message = input.value.trim();
+  if(!message) return;
+  try {
+    await chatApi("admin_reply",{conversation_id:selectedChatId,message});
+    input.value = "";
+    feedback.textContent = "Réponse envoyée.";
+    feedback.className = "status-msg ok";
+    await loadSelectedChatMessages();
+    await loadChatInbox();
+  } catch(error) {
+    feedback.textContent = "Envoi impossible : "+error.message;
+    feedback.className = "status-msg bad";
+  }
+});
+document.getElementById("chatSaveSettings")?.addEventListener("click",async()=>{
+  if(!selectedChatId) return;
+  const feedback = document.getElementById("chatAdminFeedback");
+  try {
+    await chatApi("admin_status",{
+      conversation_id:selectedChatId,
+      status:document.getElementById("chatStatusSelect").value,
+      ai_enabled:document.getElementById("chatAiToggle").checked
+    });
+    feedback.textContent = "Paramètres de conversation enregistrés.";
+    feedback.className = "status-msg ok";
+    await loadChatInbox();
+  } catch(error) {
+    feedback.textContent = "Enregistrement impossible : "+error.message;
+    feedback.className = "status-msg bad";
+  }
+});
+
 /* INIT */
 
 (async function init() {
